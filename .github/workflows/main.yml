@@ -1,4 +1,5 @@
-name: Deploy Student Management Frontend to AWS S3
+
+name: Deploy To-Do Frontend to AWS S3
 
 on:
   push:
@@ -21,11 +22,12 @@ jobs:
       - name: Verify Frontend Files
         run: |
           echo "Checking frontend files..."
-          test -f student-management-frontend/idex.html
-          test -f student-management-frontend/style.css
-          test -f student-management-frontend/script.js
+          test -f to-do/index.html
+          test -f to-do/style.css
+          test -f to-do/script.js
           echo "All frontend files found successfully!"
-      # Step 3: Configure AWS credentials using IAM User
+
+      # Step 3: Configure AWS credentials
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -39,8 +41,10 @@ jobs:
 
       # Step 5: Deploy frontend to AWS S3
       - name: Deploy to AWS S3
-        run: aws s3 sync ./to-do/ s3://ex-cicd/
+        run: |
+          aws s3 sync ./to-do/ s3://ex-cicd/ \
+            --delete
 
       # Step 6: Deployment confirmation
       - name: Deployment Completed
-        run: echo "to-do Frontend deployed successfully!"
+        run: echo "To-Do Frontend deployed successfully!"
