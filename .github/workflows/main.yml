@@ -41,11 +41,7 @@ jobs:
 
       # 5. Deploy to S3
       - name: Deploy to AWS S3
-        run: |
-          aws s3 sync . s3://${{ vars.S3_BUCKET }}/ \
-            --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*"
+        run: aws s3 sync . s3://${{ vars.S3_BUCKET }}/ 
 
       # 6. Deployment confirmation
       - name: Deployment Completed
