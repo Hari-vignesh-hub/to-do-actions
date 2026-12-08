@@ -1,0 +1,52 @@
+
+name: Deploy To-Do Frontend to AWS S3
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Verify website files
+      - name: Verify Frontend Files
+        run: |
+          echo "Checking frontend files..."
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All frontend files found!"
+
+      # 3. Configure AWS credentials
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # 4. Verify AWS identity
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      # 5. Deploy to S3
+      - name: Deploy to AWS S3
+        run: |
+          aws s3 sync . s3://${{ vars.S3_BUCKET }}/ \
+            --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*"
+
+      # 6. Deployment confirmation
+      - name: Deployment Completed
+        run: echo "Website deployed successfully!"
