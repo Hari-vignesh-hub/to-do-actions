@@ -22,7 +22,7 @@ jobs:
       - name: Verify Frontend Files
         run: |
           echo "Checking frontend files..."
-          test -f to-do/idex.html
+          test -f to-do/index.html
           test -f to-do/style.css
           test -f to-do/script.js
           echo "All frontend files found successfully!"
